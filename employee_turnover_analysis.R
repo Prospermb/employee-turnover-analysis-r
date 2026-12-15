@@ -1,17 +1,5 @@
-# BUS 6580: Final Data Analysis Assignment #
-# Group 4: Prosper Mbata, Fahad Umaru, Benjamin Arsenault #
-
-setwd("~/Personal Doc/UPEI/BUS-6580")
-
 # Import dataset and packages
 finalprojectdata2<-read.csv(file="finalAssignmentData.csv",header = TRUE,sep = ",")
-
-install.packages("psych")
-install.packages("MBESS",dependencies=TRUE) 
-install.packages("apaTables")
-library(MBESS)
-library(psych)
-library(apaTables)
 
 # Sub-task 1 reliability and validity test
 alpha(finalprojectdata2[5:12],na.rm = TRUE,check.keys = TRUE)
@@ -37,13 +25,22 @@ levels(updatedprojectdata2$EAP)<-list("No"=1,"Yes"=2)
 levels(updatedprojectdata2$Teambuilding)<-list("No"=1,"Yes"=2)
 
 updatedprojectdata2$Turnover <- relevel(updatedprojectdata2$Turnover, ref = "No")
-str(updatedprojectdata)
+str(updatedprojectdata2)
 
 # Sub-task 2 Logistic Regression to calculate relationship between engagement and turnover. Predicting likelihood of turnover
 lRegression1<-glm(Turnover~averageeng,data=updatedprojectdata2,family=binomial())
 summary(lRegression1)
 lRegression1$coefficients
 exp(lRegression1$coefficients)
+
+# 95% confidence interval for the odds ratio
+exp(confint.default(lRegression1))
+
+# Predicted vs actual turnover at a 50% cutoff
+table(predicted = fitted(lRegression1) > 0.5, actual = updatedprojectdata2$Turnover)
+
+# Predicted chance of leaving at engagement scores of 3, 5 and 7
+predict(lRegression1, data.frame(averageeng = c(3, 5, 7)), type = "response")
 
 # Sub-task 3
 # Engagement ~ Flexwork
