@@ -68,6 +68,3 @@ The dataset was supplied for a graduate course and isn't included here. It has 3
 2. Put a CSV with the columns above in the project folder and name it `finalAssignmentData.csv`.
 3. Run `employee_turnover_analysis.R` from that folder.
 
-## Credits
-
-Group project for an MBA data analysis course at the University of Prince Edward Island, completed with two classmates. My contribution: TODO.ith two classmates. My contribution: TODO.
